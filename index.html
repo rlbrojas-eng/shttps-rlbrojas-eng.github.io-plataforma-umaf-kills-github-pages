@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma UMAF</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    color: gold;
+    font-size: 32px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.game-card {
+    border: 2px solid #00c8ff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00c8ff88;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #00c8ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+<script src="assets/humo.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>🌞 Plataforma UMAF</h1>
+    <p>Juegos educativos · Creación libre</p>
+</header>
+
+<section class="games" id="games"></section>
+
+<center>
+<button onclick="document.getElementById('upload').scrollIntoView()">
+➕ Subir mi juego
+</button>
+<center style="margin:40px 0">
+<p>💛 Apoyá el desarrollo de juegos educativos</p>
+
+<a href="https://cafecito.app/" target="_blank">
+<button style="
+background: gold;
+color: black;
+font-size: 18px;
+padding: 14px 22px;
+border-radius: 10px;
+border: none;
+cursor: pointer;">
+☕ Invitar un cafecito
+</button>
+</a>
+</center>
+
+</center>
+
+<script>
+fetch("juegos/juegos.json")
+.then(r => r.json())
+.then(data => {
+    const container = document.getElementById("games");
+    data.forEach(j => {
+        const div = document.createElement("div");
+        div.className = "game-card";
+        div.innerHTML = `<h3>${j.nombre}</h3><p>${j.descripcion}</p>`;
+        div.onclick = () => window.location = j.url;
+        container.appendChild(div);
+    });
+});
+</script>
+
+</body>
+</html>
